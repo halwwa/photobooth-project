@@ -62,3 +62,34 @@ CREATE TABLE admins (
   PRIMARY KEY (id),
   UNIQUE KEY uq_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. Таблица photos (Фотографии сессии) - нужна для US-05 (просмотр фото на сайте)
+CREATE TABLE photos (
+  id INT NOT NULL AUTO_INCREMENT,
+  session_id INT NOT NULL,
+  file_url VARCHAR(255) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_photos_session
+    FOREIGN KEY (session_id) REFERENCES sessions(id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. Таблица share_links (Публичные ссылки "Поделиться") - нужна для US-07
+CREATE TABLE share_links (
+  id INT NOT NULL AUTO_INCREMENT,
+  session_id INT NOT NULL,
+  token VARCHAR(255) NOT NULL,
+  can_download BOOLEAN NOT NULL DEFAULT FALSE,
+  revoked BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  expired_at DATETIME NOT NULL, -- срок жизни ссылки - 7 дней по US-07
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_share_token (token),
+  CONSTRAINT fk_share_links_session
+    FOREIGN KEY (session_id) REFERENCES sessions(id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
