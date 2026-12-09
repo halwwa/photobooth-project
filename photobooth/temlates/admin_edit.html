@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать шаблон — Щёлк!</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <main class="container" style="padding-top: 32px;">
+        <div class="breadcrumbs">
+            <a href="admin_dashboard.html">Админка</a> / <a href="admin_dashboard.html">Шаблоны</a> / <span id="crumbName">The original</span>
+        </div>
+
+        <h1 class="session-title" style="margin-bottom: 28px;">Редактировать шаблон</h1>
+
+        <form action="admin_dashboard.html" method="get" class="editor-grid">
+            <!-- Левая колонка формы -->
+            <div>
+                <div class="editor-field">
+                    <label class="editor-label" for="tplName">Название *</label>
+                    <input type="text" id="tplName" class="editor-input" value="The original" required oninput="updateLivePreview()">
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label" for="tplCat">Категория *</label>
+                    <select id="tplCat" class="editor-select" onchange="updateLivePreview()">
+                        <option value="Рамки" selected>Рамки</option>
+                        <option value="Коллажи">Коллажи</option>
+                        <option value="Стили">Стили</option>
+                    </select>
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label" for="tplDesc">Описание</label>
+                    <textarea id="tplDesc" class="editor-textarea">Белая рамка, три фотографии&#10;и подпись «щёлк!» внизу.</textarea>
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label">Изображение превью *</label>
+                    <div class="upload-box">
+                        <div class="upload-file-name" id="fileName">original.png</div>
+                        <div class="upload-file-hint">PNG или JPG · до 10 МБ</div>
+                        <input type="file" id="fileInput" accept="image/png, image/jpeg" style="display: none;" onchange="previewFile(this)">
+                        <button type="button" class="btn btn-beige-sm" onclick="document.getElementById('fileInput').click()">Заменить изображение</button>
+                    </div>
+                </div>
+
+                <div class="status-banner" id="statusBanner">
+                    <div class="status-banner-head">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span id="statusTitle">Опубликован</span>
+                    </div>
+                    <p id="statusDesc">Отображается в витрине. Нажми «Скрыть», чтобы временно убрать шаблон без удаления.</p>
+                </div>
+            </div>
+
+            <!-- Правая колонка превью -->
+            <div>
+                <div class="editor-preview-title">Превью в витрине</div>
+                <div class="editor-preview-box">
+                    <img id="previewImg" src="../static/img/tpl-original.png" alt="Превью шаблона">
+                </div>
+                <div class="editor-preview-name" id="previewName">The original</div>
+                <div class="editor-preview-meta" id="previewMeta">Рамки · 124 выбора</div>
+            </div>
+        </form>
+    </main>
+
+    <div class="editor-footer-bar">
+        <div class="container editor-footer-inner">
+            <div class="editor-footer-group">
+                <button type="button" class="btn btn-soft-gray" id="toggleHideBtn" onclick="toggleEditStatus()">Скрыть</button>
+                <a href="admin_dashboard.html" class="btn btn-soft-pink" onclick="return confirm('Удалить этот шаблон?')">Удалить шаблон</a>
+            </div>
+            <div class="editor-footer-group">
+                <a href="admin_dashboard.html" class="btn btn-soft-gray">Отмена</a>
+                <a href="admin_dashboard.html" class="btn btn-burgundy-pill">Сохранить</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isPublished = true;
+
+        function updateLivePreview() {
+            const name = document.getElementById('tplName').value || 'Без названия';
+            const cat = document.getElementById('tplCat').value;
+            document.getElementById('crumbName').textContent = name;
+            document.getElementById('previewName').textContent = name;
+            document.getElementById('previewMeta').textContent = cat + ' · 124 выбора';
+        }
+
+        function previewFile(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('fileName').textContent = input.files[0].name;
+                const reader = new FileReader();
+                reader.onload = e => { document.getElementById('previewImg').src = e.target.result; };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function toggleEditStatus() {
+            isPublished = !isPublished;
+            document.getElementById('statusTitle').textContent = isPublished ? 'Опубликован' : 'Скрыт';
+            document.getElementById('statusDesc').textContent = isPublished
+                ? 'Отображается в витрине. Нажми «Скрыть», чтобы временно убрать шаблон без удаления.'
+                : 'Скрыт из публичной витрины. Нажми «Опубликовать», чтобы вернуть его обратно.';
+            document.getElementById('statusDot').style.background = isPublished ? '#4E7A4B' : '#9A958C';
+            document.getElementById('toggleHideBtn').textContent = isPublished ? 'Скрыть' : 'Опубликовать';
+        }
+    </script>
+</body>
+</html>

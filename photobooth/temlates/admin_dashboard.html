@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка — Шаблоны и статистика — Щёлк!</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div style="display: flex; align-items: baseline; gap: 6px;">
+                <a href="index.html" class="logo">щёлк!</a>
+                <span class="admin-badge">/ admin</span>
+            </div>
+            <div class="admin-header-links">
+                <a href="index.html">Открыть сайт ↗</a>
+                <a href="admin_login.html" class="logout-link">Выйти</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 16px; padding-bottom: 64px;">
+        <div class="section-header" style="margin-bottom: 20px;">
+            <h1 class="section-title" style="font-size: 32px;">Статистика популярности</h1>
+            <span class="section-note">Демо-данные · за всё время</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card pink">
+                <div class="stat-value">483</div>
+                <div class="stat-label">Выборов шаблонов</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-value" id="publishedCount">7</div>
+                <div class="stat-label">Опубликовано</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="hiddenCount">1</div>
+                <div class="stat-label">Скрыт</div>
+            </div>
+            <div class="stat-card gray">
+                <div class="stat-value text-sm">The original</div>
+                <div class="stat-label">Самый популярный</div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-bottom: 18px;">
+            <h2 class="section-title" style="font-size: 28px;">Шаблоны · <span id="totalCount">8</span></h2>
+            <a href="admin_new.html" class="btn btn-burgundy-pill">+ Добавить шаблон</a>
+        </div>
+
+        <div class="catalog-toolbar" style="margin-bottom: 20px;">
+            <input type="text" class="search-input" id="adminSearch" placeholder="Поиск по названию" oninput="filterAdminTable()">
+            <select class="sort-select" id="adminCatFilter" onchange="filterAdminTable()">
+                <option value="all">Все категории</option>
+                <option value="Рамки">Рамки</option>
+                <option value="Коллажи">Коллажи</option>
+                <option value="Стили">Стили</option>
+            </select>
+            <select class="sort-select" id="adminStatusFilter" onchange="filterAdminTable()">
+                <option value="all">Все статусы</option>
+                <option value="Опубликован">Опубликован</option>
+                <option value="Скрыт">Скрыт</option>
+            </select>
+        </div>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table" id="templatesTable">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Статус</th>
+                        <th>Выборы ↓</th>
+                        <th style="text-align: right;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-name="the original" data-cat="Рамки" data-status="Опубликован">
+                        <td><strong>The original</strong></td>
+                        <td style="color: var(--text-secondary);">Рамки</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">124</div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="cherry" data-cat="Рамки" data-status="Опубликован">
+                        <td><strong>Cherry</strong></td>
+                        <td style="color: var(--text-secondary);">Рамки</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">98</div><div class="progress-bar"><div class="progress-fill" style="width: 79%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="matcha" data-cat="Рамки" data-status="Опубликован">
+                        <td><strong>Matcha</strong></td>
+                        <td style="color: var(--text-secondary);">Рамки</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">76</div><div class="progress-bar"><div class="progress-fill" style="width: 61%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="midnight" data-cat="Стили" data-status="Опубликован">
+                        <td><strong>Midnight</strong></td>
+                        <td style="color: var(--text-secondary);">Стили</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">64</div><div class="progress-bar"><div class="progress-fill" style="width: 52%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="lavender" data-cat="Коллажи" data-status="Опубликован">
+                        <td><strong>Lavender</strong></td>
+                        <td style="color: var(--text-secondary);">Коллажи</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">48</div><div class="progress-bar"><div class="progress-fill" style="width: 39%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="peach" data-cat="Коллажи" data-status="Опубликован">
+                        <td><strong>Peach</strong></td>
+                        <td style="color: var(--text-secondary);">Коллажи</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">36</div><div class="progress-bar"><div class="progress-fill" style="width: 29%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="sky" data-cat="Стили" data-status="Опубликован">
+                        <td><strong>Sky</strong></td>
+                        <td style="color: var(--text-secondary);">Стили</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
+                        <td class="progress-cell"><div class="progress-num">25</div><div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                    <tr data-name="butter" data-cat="Рамки" data-status="Скрыт">
+                        <td><strong>Butter</strong></td>
+                        <td style="color: var(--text-secondary);">Рамки</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">Скрыт</td>
+                        <td class="progress-cell"><div class="progress-num">12</div><div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div></td>
+                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Показать</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="section-note" id="tableCounter">Показано 8 из 8 · Скрытые шаблоны не отображаются в публичной витрине.</p>
+    </main>
+
+    <footer class="footer-mini">
+        <div class="container footer-mini-inner">
+            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <span style="color: var(--text-secondary);">Панель администратора</span>
+        </div>
+    </footer>
+
+    <script>
+                function filterAdminTable() {
+                    const q = document.getElementById('adminSearch').value.toLowerCase();
+                    const cat = document.getElementById('adminCatFilter').value;
+                    const st = document.getElementById('adminStatusFilter').value;
+                    const rows = document.querySelectorAll('#templatesTable tbody tr');
+                    let shown = 0;
+
+                    rows.forEach(row => {
+                        const okName = row.dataset.name.includes(q);
+                        const okCat = (cat === 'all' || row.dataset.cat === cat);
+                        const okSt = (st === 'all' || row.dataset.status === st);
+                        const visible = okName && okCat && okSt;
+                        row.style.display = visible ? '' : 'none';
+                        if (visible) shown++;
+                    });
+                    document.getElementById('tableCounter').textContent = `Показано ${shown} из ${rows.length} · Скрытые шаблоны не отображаются в публичной витрине.`;
+                }
+
+                function toggleStatus(btn) {
+                    const row = btn.closest('tr');
+                    const isPub = row.dataset.status === 'Опубликован';
+                    row.dataset.status = isPub ? 'Скрыт' : 'Опубликован';
+                    row.querySelector('.status-cell').textContent = row.dataset.status;
+                    btn.textContent = isPub ? 'Показать' : 'Скрыть';
+                    filterAdminTable();
+                }
+
+                function deleteRow(btn) {
+                    if (confirm('Удалить этот шаблон?')) {
+                        btn.closest('tr').remove();
+                        filterAdminTable();
+                    }
+                }
+    </script>
+</body>
+</html>

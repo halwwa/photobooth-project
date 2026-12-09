@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить шаблон — Щёлк!</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <main class="container" style="padding-top: 32px;">
+        <div class="breadcrumbs">
+            <a href="admin_dashboard.html">Админка</a> / <a href="admin_dashboard.html">Шаблоны</a> / <span>Новый</span>
+        </div>
+
+        <h1 class="session-title" style="margin-bottom: 28px;">Добавить шаблон</h1>
+
+        <form id="newTplForm" action="admin_dashboard.html" method="get" class="editor-grid">
+            <div>
+                <div class="editor-field">
+                    <label class="editor-label" for="newName">Название *</label>
+                    <input type="text" id="newName" class="editor-input" placeholder="Название шаблона" required oninput="updateNewPreview()">
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label" for="newCat">Категория *</label>
+                    <select id="newCat" class="editor-select" onchange="updateNewPreview()">
+                        <option value="Рамки" selected>Рамки</option>
+                        <option value="Коллажи">Коллажи</option>
+                        <option value="Стили">Стили</option>
+                    </select>
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label" for="newDesc">Описание</label>
+                    <textarea id="newDesc" class="editor-textarea" placeholder="Краткое описание оформления"></textarea>
+                </div>
+
+                <div class="editor-field">
+                    <label class="editor-label">Изображение превью *</label>
+                    <div class="upload-box">
+                        <div class="upload-file-name" id="newFileName">Выбери изображение превью</div>
+                        <div class="upload-file-hint">PNG или JPG · до 10 МБ</div>
+                        <input type="file" id="newFileInput" accept="image/png, image/jpeg" style="display: none;" onchange="handleNewFile(this)">
+                        <button type="button" class="btn btn-beige-sm" onclick="document.getElementById('newFileInput').click()">Загрузить изображение</button>
+                    </div>
+                </div>
+
+                <div class="status-banner gray">
+                    <div class="status-banner-head">
+                        <span class="status-ring"></span>
+                        <span>Не опубликован</span>
+                    </div>
+                    <p>Шаблон появится в витрине после добавления.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="editor-preview-title">Превью в витрине</div>
+                <div class="editor-preview-box editor-preview-placeholder" id="newPreviewBox">
+                    <span id="placeholderText">Превью появится<br>после загрузки изображения</span>
+                    <img id="newPreviewImg" src="" alt="Превью шаблона" style="display: none;">
+                </div>
+                <div class="editor-preview-name" id="newPreviewName">Новый шаблон</div>
+                <div class="editor-preview-meta" id="newPreviewMeta">Рамки · не опубликован</div>
+            </div>
+        </form>
+    </main>
+
+    <div class="editor-footer-bar">
+        <div class="container editor-footer-inner" style="justify-content: flex-end;">
+            <div class="editor-footer-group">
+                <a href="admin_dashboard.html" class="btn btn-soft-gray">Отмена</a>
+                <button type="submit" form="newTplForm" id="submitNewBtn" class="btn btn-disabled-pill" disabled>Добавить шаблон</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let hasFile = false;
+
+        function checkFormReady() {
+            const hasName = document.getElementById('newName').value.trim().length > 0;
+            const btn = document.getElementById('submitNewBtn');
+            const ready = hasName && hasFile;
+            btn.disabled = !ready;
+            btn.classList.toggle('ready', ready);
+        }
+
+        function updateNewPreview() {
+            const name = document.getElementById('newName').value.trim() || 'Новый шаблон';
+            const cat = document.getElementById('newCat').value;
+            document.getElementById('newPreviewName').textContent = name;
+            document.getElementById('newPreviewMeta').textContent = cat + ' · не опубликован';
+            checkFormReady();
+        }
+
+        function handleNewFile(input) {
+            if (input.files && input.files[0]) {
+                hasFile = true;
+                document.getElementById('newFileName').textContent = input.files[0].name;
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('placeholderText').style.display = 'none';
+                    const img = document.getElementById('newPreviewImg');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+                checkFormReady();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твоя сессия — Щёлк!</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">щёлк!</a>
+            <nav class="nav">
+                <a href="index.html#about">О кафе</a>
+                <a href="index.html#tariffs">Тарифы</a>
+                <a href="templates_catalog.html">Шаблоны</a>
+                <a href="index.html#how-it-works">Как это работает</a>
+                <a href="index.html#faq">Вопросы</a>
+            </nav>
+            <a href="session.html" class="btn btn-dark desktop-only">Мои снимки ↗</a>
+            <a href="index.html" class="link-arrow mobile-only">Главная ↗</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs desktop-only">
+            <a href="index.html">Главная</a> / <span>Сессия</span>
+        </div>
+
+        <div class="session-header">
+            <div>
+                <h1 class="session-title">Твоя сессия</h1>
+                <p class="session-meta">6 декабря 2026, 16:42 · Фотобудка № 04 · Сессия K7M2X9</p>
+            </div>
+            <div class="session-actions desktop-only">
+                <button class="btn btn-pink-pill" onclick="openShareModal()">Поделиться ↗</button>
+                <a href="#" class="btn btn-burgundy-pill">Скачать ZIP ↓</a>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <strong>До 5 января 2027</strong> · Фото хранятся 30 дней после съёмки.
+        </div>
+
+        <div class="mobile-only">
+            <div class="mobile-meta-line">Шаблон: The original · Тариф: 10 минут</div>
+            <div class="session-actions" style="margin-bottom: 24px;">
+                <a href="#" class="btn btn-burgundy-pill">Скачать все фото · ZIP ↓</a>
+                <button class="btn btn-pink-pill" onclick="openShareModal()">Поделиться ↗</button>
+            </div>
+        </div>
+
+        <div class="session-layout">
+            <div>
+                <div class="session-tabs desktop-only">
+                    <button class="tab-btn active" onclick="switchTab('photos', this)">Фотографии · 3</button>
+                    <button class="tab-btn" onclick="switchTab('video', this)">Видео · 1</button>
+                </div>
+
+                <div id="tab-photos">
+                    <div class="strip-showcase desktop-only">
+                        <img src="../static/img/tpl-original.png" alt="Готовая фотополоска">
+                    </div>
+
+                    <div class="frames-header">
+                        <h2>Фотографии · 3</h2>
+                        <span class="desktop-only">JPG · 3 файла</span>
+                    </div>
+
+                    <div class="frames-grid">
+                        <div class="frame-card">
+                            <img src="../static/img/frame-01.jpg" alt="Кадр 01">
+                            <div class="frame-footer">
+                                <span>Кадр 01 · JPG</span>
+                                <a href="#" class="frame-download">Скачать ↓</a>
+                            </div>
+                        </div>
+                        <div class="frame-card">
+                            <img src="../static/img/frame-02.jpg" alt="Кадр 02">
+                            <div class="frame-footer">
+                                <span>Кадр 02 · JPG</span>
+                                <a href="#" class="frame-download">Скачать ↓</a>
+                            </div>
+                        </div>
+                        <div class="frame-card">
+                            <img src="../static/img/frame-03.jpg" alt="Кадр 03">
+                            <div class="frame-footer">
+                                <span>Кадр 03 · JPG</span>
+                                <a href="#" class="frame-download">Скачать ↓</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn btn-beige-pill mobile-only">Скачать фотополоску ↓</a>
+
+                    <div class="frames-note desktop-only">
+                        Исходные фотографии сохраняются без рамки и надписей.
+                    </div>
+                </div>
+
+                <div id="tab-video" style="display: none;">
+                    <div class="strip-showcase" style="padding: 20px;">
+                        <img src="../static/img/video-preview.jpg" alt="Видео процесса" style="max-height: 360px; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+            <aside class="session-sidebar">
+                <div class="sidebar-card desktop-only">
+                    <h3>О сессии</h3>
+                    <div class="sidebar-label">Шаблон</div>
+                    <div class="sidebar-tpl-name">The original</div>
+                    <div class="sidebar-tpl-desc">Белая рамка · 3 кадра</div>
+                    <div class="sidebar-tariff">Тариф: 10 минут</div>
+                    <div class="sidebar-hint">Оформление выбрано в фотобудке</div>
+
+                    <div class="sidebar-btns">
+                        <a href="#" class="btn btn-burgundy-pill btn-full">Скачать фотополоску ↓</a>
+                        <a href="#" class="btn btn-outline-pill btn-full">Все фото ZIP-архивом ↓</a>
+                    </div>
+
+                    <p style="font-size: 11px; color: var(--text-secondary);">
+                        Отдельные фотографии — JPG.<br>
+                        Архив содержит все 3 исходных кадра.
+                    </p>
+                </div>
+
+                <div class="sidebar-card" style="padding: 0; background: transparent;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="margin: 0; font-size: 20px;">Видео съёмки</h3>
+                        <span class="desktop-only" style="font-size: 12px; color: var(--text-secondary);">00:15</span>
+                    </div>
+
+                    <div class="video-thumb">
+                        <img src="../static/img/video-preview.jpg" alt="Превью видео">
+                        <button class="play-pill">▷ Смотреть · 00:15</button>
+                    </div>
+
+                    <a href="#" class="btn btn-burgundy-pill btn-full" style="margin-bottom: 10px;">Скачать видео ↓</a>
+                    <span class="desktop-only" style="font-size: 11px; color: var(--text-secondary);">MP4 · 15 секунд</span>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer-mini">
+        <div class="container footer-mini-inner">
+            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <a href="index.html" class="desktop-only">Другая сессия ↗</a>
+            <a href="index.html#faq">Поддержка ↗</a>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="shareModal" onclick="closeShareModal()">
+        <div class="modal-box share-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header" style="margin-bottom: 6px;">
+                <h2 style="font-size: 28px;">Поделиться</h2>
+                <button class="modal-close" onclick="closeShareModal()">✕</button>
+            </div>
+            <p style="font-size: 14px; color: var(--text-secondary);">Публичная ссылка на фотографии сессии.</p>
+
+            <div class="share-session-card">
+                <img src="../static/img/frame-01.jpg" alt="Сессия K7M2X9">
+                <div>
+                    <div class="share-session-title">Сессия K7M2X9</div>
+                    <div class="share-session-meta">3 фотографии · 6 декабря 2026</div>
+                </div>
+            </div>
+
+            <div class="share-section-label">Разрешения</div>
+            <div class="radio-option" id="optView" onclick="selectPermission('view')">
+                <span class="radio-dot"></span><span>Только просмотр</span>
+            </div>
+            <div class="radio-option selected" id="optDownload" onclick="selectPermission('download')">
+                <span class="radio-dot"></span><span>Просмотр и скачивание</span>
+            </div>
+
+            <div class="share-green-box">
+                <strong>Действует 7 дней · до 10 декабря 2026</strong>
+                <span>После этого ссылка перестанет открываться.</span>
+            </div>
+
+            <input type="text" class="share-link-input" id="shareUrlInput" value="shchelk.example/share/demo7day" readonly>
+            <p class="share-hint">Любой, у кого есть ссылка, получит выбранные разрешения. Ссылку можно отозвать раньше.</p>
+            <button class="btn btn-burgundy-pill btn-full" id="copyShareBtn" onclick="copyShareLink()">Скопировать ссылку</button>
+            <div class="share-created">Создана 6 декабря</div>
+        </div>
+    </div>
+
+    <script>
+                function switchTab(tab, btn) {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById('tab-photos').style.display = tab === 'photos' ? 'block' : 'none';
+                    document.getElementById('tab-video').style.display = tab === 'video' ? 'block' : 'none';
+                }
+                function openShareModal() { document.getElementById('shareModal').classList.add('open'); }
+                function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
+                function selectPermission(mode) {
+                    document.getElementById('optView').classList.toggle('selected', mode === 'view');
+                    document.getElementById('optDownload').classList.toggle('selected', mode === 'download');
+                }
+                function copyShareLink() {
+                    navigator.clipboard.writeText(document.getElementById('shareUrlInput').value);
+                    const btn = document.getElementById('copyShareBtn');
+                    btn.textContent = 'Ссылка скопирована ✓';
+                    setTimeout(() => { btn.textContent = 'Скопировать ссылку'; }, 2000);
+                }
+    </script>
+</body>
+</html>

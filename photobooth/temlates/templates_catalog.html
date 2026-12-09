@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблоны фотополосок — Щёлк!</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">щёлк!</a>
+            <nav class="nav">
+                <a href="index.html#about">О кафе</a>
+                <a href="index.html#tariffs">Тарифы</a>
+                <a href="templates_catalog.html" style="color: var(--accent-burgundy); font-weight: 500;">Шаблоны</a>
+                <a href="index.html#how-it-works">Как это работает</a>
+                <a href="index.html#faq">Вопросы</a>
+            </nav>
+            <a href="session.html" class="btn btn-dark">Мои снимки ↗</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> / <span>Шаблоны</span>
+        </div>
+
+        <div class="catalog-header">
+            <div>
+                <h1 class="catalog-title">Шаблоны фотополосок</h1>
+                <p class="catalog-subtitle">Рамки, коллажи и стили. Посмотри примеры перед съёмкой.</p>
+            </div>
+            <div class="hint-pill">Выбор шаблона — в фотобудке</div>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="filter-pills">
+                <button class="pill active" onclick="filterCatalog('all', this)">Все · 7</button>
+                <button class="pill" onclick="filterCatalog('frames', this)">Рамки</button>
+                <button class="pill" onclick="filterCatalog('collages', this)">Коллажи</button>
+                <button class="pill" onclick="filterCatalog('styles', this)">Стили</button>
+            </div>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию" oninput="searchCatalog()">
+            <select class="sort-select" onchange="sortCatalog(this.value)">
+                <option value="popular">Популярные</option>
+                <option value="new">Сначала новые</option>
+            </select>
+        </div>
+
+        <!-- Популярное · топ-3 -->
+        <section class="catalog-section" id="topSection">
+            <div class="catalog-section-head">
+                <h2>Популярное · топ-3</h2>
+                <span>По количеству выборов в фотобудке</span>
+            </div>
+
+            <div class="top3-grid">
+                <div class="catalog-item" data-category="frames" data-name="the original">
+                    <div class="catalog-preview" style="background: #E3DDD3;" onclick="openPreview('The original', '../static/img/tpl-original.png')">
+                        <span class="badge badge-hit">№ 1 · 124 выбора</span>
+                        <img src="../static/img/tpl-original.png" alt="The original">
+                    </div>
+                    <div class="template-info-top">
+                        <span>The original</span>
+                        <span class="zoom-link" onclick="openPreview('The original', '../static/img/tpl-original.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Рамка · 3 кадра</p>
+                </div>
+
+                <div class="catalog-item" data-category="frames" data-name="cherry">
+                    <div class="catalog-preview" style="background: #EFE0DF;" onclick="openPreview('Cherry', '../static/img/tpl-cherry.png')">
+                        <span class="badge">№ 2 · 98 выборов</span>
+                        <img src="../static/img/tpl-cherry.png" alt="Cherry">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Cherry</span>
+                        <span class="zoom-link" onclick="openPreview('Cherry', '../static/img/tpl-cherry.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Рамка · 3 кадра</p>
+                </div>
+
+                <div class="catalog-item" data-category="frames" data-name="matcha">
+                    <div class="catalog-preview" style="background: #DFE3D8;" onclick="openPreview('Matcha', '../static/img/tpl-matcha.png')">
+                        <span class="badge">№ 3 · 76 выборов</span>
+                        <img src="../static/img/tpl-matcha.png" alt="Matcha">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Matcha</span>
+                        <span class="zoom-link" onclick="openPreview('Matcha', '../static/img/tpl-matcha.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Рамка · 3 кадра</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Остальные шаблоны -->
+        <section class="catalog-section">
+            <div class="catalog-section-head">
+                <h2>Остальные шаблоны</h2>
+            </div>
+
+            <div class="templates-grid">
+                <div class="catalog-item" data-category="styles" data-name="midnight">
+                    <div class="catalog-preview" style="background: #DDDDE3;" onclick="openPreview('Midnight', '../static/img/tpl-midnight.png')">
+                        <span class="badge">♡</span>
+                        <img src="../static/img/tpl-midnight.png" alt="Midnight">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Midnight</span>
+                        <span class="zoom-link" onclick="openPreview('Midnight', '../static/img/tpl-midnight.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Стиль · 3 кадра</p>
+                </div>
+
+                <div class="catalog-item" data-category="collages" data-name="lavender">
+                    <div class="catalog-preview" style="background: #E4DFEC;" onclick="openPreview('Lavender', '../static/img/tpl-lavender.png')">
+                        <img src="../static/img/tpl-lavender.png" alt="Lavender">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Lavender</span>
+                        <span class="zoom-link" onclick="openPreview('Lavender', '../static/img/tpl-lavender.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Коллаж · 3 кадра</p>
+                </div>
+
+                <div class="catalog-item" data-category="collages" data-name="peach">
+                    <div class="catalog-preview" style="background: #F0E3DA;" onclick="openPreview('Peach', '../static/img/tpl-peach.png')">
+                        <img src="../static/img/tpl-peach.png" alt="Peach">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Peach</span>
+                        <span class="zoom-link" onclick="openPreview('Peach', '../static/img/tpl-peach.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Коллаж · 3 кадра</p>
+                </div>
+
+                <div class="catalog-item" data-category="styles" data-name="sky">
+                    <div class="catalog-preview" style="background: #DCE6EC;" onclick="openPreview('Sky', '../static/img/tpl-sky.png')">
+                        <img src="../static/img/tpl-sky.png" alt="Sky">
+                    </div>
+                    <div class="template-info-top">
+                        <span>Sky</span>
+                        <span class="zoom-link" onclick="openPreview('Sky', '../static/img/tpl-sky.png')">Увеличить ↗</span>
+                    </div>
+                    <p class="template-desc">Стиль · 3 кадра</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-mini">
+        <div class="container footer-mini-inner">
+            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <a href="session.html">Вернуться к сессии ↗</a>
+            <a href="index.html#faq">Поддержка ↗</a>
+        </div>
+    </footer>
+
+    <!-- Модальное окно превью шаблона -->
+    <div class="modal-backdrop" id="previewModal" onclick="closePreview(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Превью шаблона</h2>
+                <button class="modal-close" onclick="closePreview()">✕</button>
+            </div>
+
+            <div class="modal-body-grid">
+                <div class="modal-preview-area">
+                    <img id="modalImg" src="" alt="Превью шаблона">
+                </div>
+
+                <div>
+                    <div class="modal-kicker" id="modalKicker">РАМКИ · № 1 В ПОПУЛЯРНОМ</div>
+                    <h3 class="modal-tpl-title" id="modalTitle">The original</h3>
+                    <p class="modal-tpl-desc" id="modalDesc">Белая рамка, три фотографии и подпись «щёлк!» внизу.</p>
+
+                    <div class="modal-specs">
+                        <div><span>Формат:</span> <strong id="modalFormat">вертикальная фотополоска</strong></div>
+                        <div><span>Кадров:</span> <strong>3</strong></div>
+                        <div><span>Выборов:</span> <strong id="modalCount">124</strong></div>
+                    </div>
+
+                    <div class="modal-green-note">
+                        Шаблон выбирается на экране фотобудки до начала съёмки.
+                    </div>
+
+                    <button class="btn btn-burgundy-pill" onclick="closePreview()">Закрыть превью</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+                const templatesInfo = {
+                    'The original': {
+                        kicker: 'РАМКИ · № 1 В ПОПУЛЯРНОМ',
+                        desc: 'Белая рамка, три фотографии и подпись «щёлк!» внизу.',
+                        format: 'вертикальная фотополоска',
+                        count: '124'
+                    },
+                    'Cherry': {
+                        kicker: 'РАМКИ · № 2 В ПОПУЛЯРНОМ',
+                        desc: 'Вишнёвая рамка, три фотографии и подпись «щёлк! / cherry» внизу.',
+                        format: 'вертикальная фотополоска',
+                        count: '98'
+                    },
+                    'Matcha': {
+                        kicker: 'РАМКИ · № 3 В ПОПУЛЯРНОМ',
+                        desc: 'Нежно-зелёная рамка в оттенке матча, три фотографии и подпись внизу.',
+                        format: 'вертикальная фотополоска',
+                        count: '76'
+                    },
+                    'Midnight': {
+                        kicker: 'СТИЛИ · ПОПУЛЯРНЫЙ ВЫБОР',
+                        desc: 'Тёмная контрастная рамка для атмосферных чёрно-белых или цветных кадров.',
+                        format: 'вертикальная фотополоска',
+                        count: '54'
+                    },
+                    'Lavender': {
+                        kicker: 'КОЛЛАЖИ · НОВИНКА',
+                        desc: 'Лавандовый коллаж из трёх снимков с крупным нижним кадром.',
+                        format: 'коллаж 3×4',
+                        count: '41'
+                    },
+                    'Peach': {
+                        kicker: 'КОЛЛАЖИ · НОВИНКА',
+                        desc: 'Тёплый персиковый коллаж из трёх снимков в мягкой рамке.',
+                        format: 'коллаж 3×4',
+                        count: '38'
+                    },
+                    'Sky': {
+                        kicker: 'СТИЛИ',
+                        desc: 'Небесно-голубая рамка с тремя кадрами и минималистичной подписью.',
+                        format: 'вертикальная фотополоска',
+                        count: '29'
+                    }
+                };
+
+                let currentCat = 'all';
+
+                function applyFilters() {
+                    const query = document.getElementById('searchInput').value.toLowerCase();
+                    document.querySelectorAll('.catalog-item').forEach(item => {
+                        const matchCat = (currentCat === 'all' || item.dataset.category === currentCat);
+                        const matchName = item.dataset.name.includes(query);
+                        item.style.display = (matchCat && matchName) ? 'block' : 'none';
+                    });
+                }
+
+                function filterCatalog(cat, btn) {
+                    currentCat = cat;
+                    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    applyFilters();
+                }
+
+                function searchCatalog() {
+                    applyFilters();
+                }
+
+                function openPreview(title, imgSrc) {
+                    const data = templatesInfo[title] || {
+                        kicker: 'ШАБЛОН ФОТОБУДКИ',
+                        desc: 'Оформление для серии из трёх снимков.',
+                        format: 'вертикальная фотополоска',
+                        count: '15'
+                    };
+                    document.getElementById('modalTitle').textContent = title;
+                    document.getElementById('modalImg').src = imgSrc;
+                    document.getElementById('modalKicker').textContent = data.kicker;
+                    document.getElementById('modalDesc').textContent = data.desc;
+                    document.getElementById('modalFormat').textContent = data.format;
+                    document.getElementById('modalCount').textContent = data.count;
+                    document.getElementById('previewModal').classList.add('open');
+                }
+
+                function closePreview() {
+                    document.getElementById('previewModal').classList.remove('open');
+                }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Щёлк! — Кафе с фотобудкой</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">щёлк!</a>
+            <nav class="nav">
+                <a href="#about">О кафе</a>
+                <a href="#tariffs">Тарифы</a>
+                <a href="#templates">Шаблоны</a>
+                <a href="#how-it-works">Как это работает</a>
+                <a href="#faq">Вопросы</a>
+            </nav>
+            <a href="session.html" class="btn btn-dark">Мои снимки ↗</a>
+        </div>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="container hero-grid">
+            <div>
+                <div class="kicker"><span>✦</span> КАФЕ С ФОТОБУДКОЙ</div>
+                <h1 class="hero-title">Кафе<br>с фотобудкой<span class="serif-italic">щёлк!</span></h1>
+                <p class="hero-subtitle">Кофе, столики и фотобудка в одном месте.<br>Выбери время съёмки и шаблон на экране будки.</p>
+                <div class="qr-hint-box">
+                    <h3>Уже были в фотобудке?</h3>
+                    <p>Отсканируй QR-код, полученный после съёмки, чтобы открыть свою сессию на телефоне.</p>
+                    <small>Фото доступны 30 дней после съёмки.</small>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="../static/img/hero-collage.png" alt="Примеры снимков">
+            </div>
+        </div>
+    </section>
+
+    <div class="pink-ticker">
+        <div class="container pink-ticker-inner">
+            <span>ФОТО В ОРИГИНАЛЬНОМ КАЧЕСТВЕ</span>
+            <span class="pink-ticker-star">✦</span>
+            <span>ШАБЛОНЫ ФОТОПОЛОСОК</span>
+            <span class="pink-ticker-star">✦</span>
+            <span>ВИДЕО ПРОЦЕССА</span>
+            <span class="pink-ticker-star">✦</span>
+        </div>
+    </div>
+
+    <section class="section" id="tariffs">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Тарифы фотобудки</h2></div>
+            <div class="tariffs-grid">
+                <div class="tariff-card"><h3>5 минут</h3><p>Время съёмки в фотобудке</p><div class="tariff-price">Цена уточняется</div></div>
+                <div class="tariff-card"><h3>10 минут</h3><p>Время съёмки в фотобудке</p><div class="tariff-price">Цена уточняется</div></div>
+                <div class="tariff-card"><h3>20 минут</h3><p>Время съёмки в фотобудке</p><div class="tariff-price">Цена уточняется</div></div>
+            </div>
+            <p class="section-note">Стоимость тарифов будет добавлена после согласования. Выбор и оплата — в фотобудке.</p>
+        </div>
+    </section>
+
+    <section class="section section-light" id="templates">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Популярные шаблоны</h2>
+                <div class="slider-nav">
+                    <a href="templates_catalog.html" class="link-arrow">Все шаблоны ↗</a>
+                    <button class="slider-btn" onclick="slideTemplates(-1)" aria-label="Назад">←</button>
+                    <button class="slider-btn" onclick="slideTemplates(1)" aria-label="Вперёд">→</button>
+                </div>
+            </div>
+            <div class="filter-pills">
+                <button class="pill active" onclick="filterTemplates('all', this)">Все шаблоны</button>
+                <button class="pill" onclick="filterTemplates('frames', this)">Рамки</button>
+                <button class="pill" onclick="filterTemplates('collages', this)">Коллажи</button>
+                <button class="pill" onclick="filterTemplates('styles', this)">Стили</button>
+            </div>
+            <div class="templates-slider" id="templatesSlider">
+                <a href="templates_catalog.html" class="template-card" data-category="frames">
+                    <div class="template-preview"><span class="badge badge-hit">хит</span><img src="../static/img/tpl-original.png" alt="The original"></div>
+                    <div class="template-info-top"><span>The original</span><span class="template-arrow">↗</span></div>
+                    <p class="template-desc">Белая рамка · 3 кадра</p>
+                </a>
+                <a href="templates_catalog.html" class="template-card" data-category="frames">
+                    <div class="template-preview"><span class="badge">♡</span><img src="../static/img/tpl-cherry.png" alt="Cherry"></div>
+                    <div class="template-info-top"><span>Cherry</span><span class="template-arrow">↗</span></div>
+                    <p class="template-desc">Вишнёвая рамка · 3 кадра</p>
+                </a>
+                <a href="templates_catalog.html" class="template-card" data-category="collages">
+                    <div class="template-preview"><span class="badge">новый</span><img src="../static/img/tpl-matcha.png" alt="Matcha"></div>
+                    <div class="template-info-top"><span>Matcha</span><span class="template-arrow">↗</span></div>
+                    <p class="template-desc">Зелёная рамка · 3 кадра</p>
+                </a>
+                <a href="templates_catalog.html" class="template-card" data-category="styles">
+                    <div class="template-preview"><span class="badge">♡</span><img src="../static/img/tpl-midnight.png" alt="Midnight"></div>
+                    <div class="template-info-top"><span>Midnight</span><span class="template-arrow">↗</span></div>
+                    <p class="template-desc">Тёмная рамка · 3 кадра</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Как работает фотобудка</h2>
+                <span class="section-note">Выбор тарифа и шаблона — на экране будки.</span>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item"><div class="step-num">01</div><h3>Выбери время и шаблон</h3><p>Укажи 5, 10 или 20 минут и выбери оформление снимков.</p></div>
+                <div class="step-item"><div class="step-num">02</div><h3>Сделай снимки</h3><p>Следуй подсказкам на экране и получи готовые фотографии.</p></div>
+                <div class="step-item"><div class="step-num">03</div><h3>Отсканируй QR-код</h3><p>Открой страницу сессии. Скачай фото по одному или ZIP-архивом.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" style="padding-bottom: 32px;">
+        <div class="container">
+            <div class="video-banner">
+                <div class="video-banner-media">
+                    <img src="../static/img/video-preview.jpg" alt="Видео процесса">
+                    <div class="rec-badge"><span class="rec-dot"></span> REC 00:15</div>
+                </div>
+                <div class="video-banner-content">
+                    <div class="kicker">НЕ ТОЛЬКО ФОТО</div>
+                    <h2>Видео<br>твоей съёмки</h2>
+                    <p>Посмотри запись процесса в своей сессии и скачай её вместе с фотографиями.</p>
+                    <a href="session.html" class="btn btn-white">Найти своё видео ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="faq">
+        <div class="container faq-grid">
+            <div>
+                <h2 class="section-title">Частые вопросы</h2>
+                <a href="#" class="serif-italic faq-support">Связаться с поддержкой</a>
+            </div>
+            <div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>Как открыть свои фотографии?</span><span class="faq-icon">−</span></button>
+                    <div class="faq-answer">Отсканируй QR-код, полученный после съёмки.<br>Ссылка на сессию действует 30 дней.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>Можно скачать фото без рамки?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer">Да, на странице сессии доступны как готовая фотополоска, так и каждый отдельный кадр без рамки.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>Как получить видео процесса?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer">Запись процесса автоматически сохраняется в вашей сессии вместе с фотографиями.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>Почему ссылка на сессию не открывается?</span><span class="faq-icon">+</span></button>
+                    <div class="faq-answer">Срок хранения по QR-коду — 30 дней, по публичной ссылке — 7 дней. Возможно, срок истёк или доступ отозван.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div><a href="index.html" class="logo">щёлк!</a><p class="footer-tagline">Фото, шаблоны и видео съёмки.</p></div>
+                <div class="footer-links">
+                    <a href="templates_catalog.html">Шаблоны</a>
+                    <a href="#">Написать нам ↗</a>
+                    <a href="#">Telegram ↗</a>
+                </div>
+                <a href="session.html" class="btn btn-white">Забрать мои снимки ↗</a>
+            </div>
+            <div class="footer-bottom">
+                <span>© щёлк! 2026</span>
+                <a href="#">Политика конфиденциальности</a>
+                <span>Фото и видео из фотобудки</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+                function toggleFaq(btn) {
+                    const item = btn.parentElement;
+                    item.classList.toggle('open');
+                    btn.querySelector('.faq-icon').textContent = item.classList.contains('open') ? '−' : '+';
+                }
+                function filterTemplates(cat, btn) {
+                    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.template-card').forEach(card => {
+                        card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'block' : 'none';
+                    });
+                    document.getElementById('templatesSlider').scrollTo({left: 0, behavior: 'smooth'});
+                }
+                function slideTemplates(dir) {
+                    const slider = document.getElementById('templatesSlider');
+                    const card = slider.querySelector('.template-card:not([style*="none"])');
+                    const step = card ? card.offsetWidth + 20 : 270;
+                    slider.scrollBy({left: dir * step, behavior: 'smooth'});
+                }
+    </script>
+</body>
+</html>
