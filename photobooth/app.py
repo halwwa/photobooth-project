@@ -59,10 +59,16 @@ def save_preview(file_storage):
     """Сохраняет загруженное превью в static/img, возвращает URL или None."""
     if not file_storage or not file_storage.filename:
         return None
-    ext = file_storage.filename.rsplit('.', 1)[-1].lower()
+    filename = secure_filename(file_storage.filename)
+    ext = filename.rsplit('.', 1)[-1].lower() if '.' in filename else ''
     if ext not in ALLOWED_EXTENSIONS:
+        # расширения нет — определяем по типу содержимого
+        ext = {'image/jpeg': 'jpg', 'image/png': 'png'}.get(
+            file_storage.mimetype, '')
+    if not ext:
         return None
-    filename = 'tpl-' + secure_filename(file_storage.filename)
+    base = filename.rsplit('.', 1)[0] if '.' in filename else filename
+    filename = 'tpl-%s.%s' % (base or 'upload', ext)
     file_storage.save(os.path.join(UPLOAD_DIR, filename))
     return '/static/img/' + filename
 
