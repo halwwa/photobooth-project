@@ -4,34 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Твоя сессия — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo">щёлк!</a>
+            <a href="/" class="logo">щёлк!</a>
             <nav class="nav">
-                <a href="index.html#about">О кафе</a>
-                <a href="index.html#tariffs">Тарифы</a>
-                <a href="templates_catalog.html">Шаблоны</a>
-                <a href="index.html#how-it-works">Как это работает</a>
-                <a href="index.html#faq">Вопросы</a>
+                <a href="/#about">О кафе</a>
+                <a href="/#tariffs">Тарифы</a>
+                <a href="/templates">Шаблоны</a>
+                <a href="/#how-it-works">Как это работает</a>
+                <a href="/#faq">Вопросы</a>
             </nav>
-            <a href="session.html" class="btn btn-dark desktop-only">Мои снимки ↗</a>
-            <a href="index.html" class="link-arrow mobile-only">Главная ↗</a>
+            <a href="/s/qr_retro_001" class="btn btn-dark desktop-only">Мои снимки ↗</a>
+            <a href="/" class="link-arrow mobile-only">Главная ↗</a>
         </div>
     </header>
 
     <main class="container">
         <div class="breadcrumbs desktop-only">
-            <a href="index.html">Главная</a> / <span>Сессия</span>
+            <a href="/">Главная</a> / <span>Сессия</span>
         </div>
 
         <div class="session-header">
             <div>
                 <h1 class="session-title">Твоя сессия</h1>
-                <p class="session-meta">6 декабря 2026, 16:42 · Фотобудка № 04 · Сессия K7M2X9</p>
+                <p class="session-meta">{{ sess.created_at.strftime("%d.%m.%Y, %H:%M") }} · Фотобудка № 04 · Сессия {{ sess.id }}</p>
             </div>
             <div class="session-actions desktop-only">
                 <button class="btn btn-pink-pill" onclick="openShareModal()">Поделиться ↗</button>
@@ -44,7 +44,7 @@
         </div>
 
         <div class="mobile-only">
-            <div class="mobile-meta-line">Шаблон: The original · Тариф: 10 минут</div>
+            <div class="mobile-meta-line">Шаблон: {{ sess.template_name }}{% if order %} · Тариф: {{ order.tariff_minutes }} минут{% endif %}</div>
             <div class="session-actions" style="margin-bottom: 24px;">
                 <a href="#" class="btn btn-burgundy-pill">Скачать все фото · ZIP ↓</a>
                 <button class="btn btn-pink-pill" onclick="openShareModal()">Поделиться ↗</button>
@@ -54,42 +54,30 @@
         <div class="session-layout">
             <div>
                 <div class="session-tabs desktop-only">
-                    <button class="tab-btn active" onclick="switchTab('photos', this)">Фотографии · 3</button>
+                    <button class="tab-btn active" onclick="switchTab('photos', this)">Фотографии · {{ photos|length }}</button>
                     <button class="tab-btn" onclick="switchTab('video', this)">Видео · 1</button>
                 </div>
 
                 <div id="tab-photos">
                     <div class="strip-showcase desktop-only">
-                        <img src="../static/img/tpl-original.png" alt="Готовая фотополоска">
+                        <img src="{{ sess.template_preview }}" alt="Готовая фотополоска">
                     </div>
 
                     <div class="frames-header">
-                        <h2>Фотографии · 3</h2>
-                        <span class="desktop-only">JPG · 3 файла</span>
+                        <h2>Фотографии · {{ photos|length }}</h2>
+                        <span class="desktop-only">JPG · {{ photos|length }} файла</span>
                     </div>
 
                     <div class="frames-grid">
+                        {% for p in photos %}
                         <div class="frame-card">
-                            <img src="../static/img/frame-01.jpg" alt="Кадр 01">
+                            <img src="{{ p.file_url }}" alt="Кадр {{ '%02d' % p.sort_order }}">
                             <div class="frame-footer">
-                                <span>Кадр 01 · JPG</span>
-                                <a href="#" class="frame-download">Скачать ↓</a>
+                                <span>Кадр {{ '%02d' % p.sort_order }} · JPG</span>
+                                <a href="{{ p.file_url }}" download class="frame-download">Скачать ↓</a>
                             </div>
                         </div>
-                        <div class="frame-card">
-                            <img src="../static/img/frame-02.jpg" alt="Кадр 02">
-                            <div class="frame-footer">
-                                <span>Кадр 02 · JPG</span>
-                                <a href="#" class="frame-download">Скачать ↓</a>
-                            </div>
-                        </div>
-                        <div class="frame-card">
-                            <img src="../static/img/frame-03.jpg" alt="Кадр 03">
-                            <div class="frame-footer">
-                                <span>Кадр 03 · JPG</span>
-                                <a href="#" class="frame-download">Скачать ↓</a>
-                            </div>
-                        </div>
+                        {% endfor %}
                     </div>
 
                     <a href="#" class="btn btn-beige-pill mobile-only">Скачать фотополоску ↓</a>
@@ -101,7 +89,7 @@
 
                 <div id="tab-video" style="display: none;">
                     <div class="strip-showcase" style="padding: 20px;">
-                        <img src="../static/img/video-preview.jpg" alt="Видео процесса" style="max-height: 360px; border-radius: 12px;">
+                        <img src="/static/img/video-preview.jpg" alt="Видео процесса" style="max-height: 360px; border-radius: 12px;">
                     </div>
                 </div>
             </div>
@@ -109,9 +97,9 @@
                 <div class="sidebar-card desktop-only">
                     <h3>О сессии</h3>
                     <div class="sidebar-label">Шаблон</div>
-                    <div class="sidebar-tpl-name">The original</div>
+                    <div class="sidebar-tpl-name">{{ sess.template_name }}</div>
                     <div class="sidebar-tpl-desc">Белая рамка · 3 кадра</div>
-                    <div class="sidebar-tariff">Тариф: 10 минут</div>
+                    {% if order %}<div class="sidebar-tariff">Тариф: {{ order.tariff_minutes }} минут</div>{% endif %}
                     <div class="sidebar-hint">Оформление выбрано в фотобудке</div>
 
                     <div class="sidebar-btns">
@@ -132,7 +120,7 @@
                     </div>
 
                     <div class="video-thumb">
-                        <img src="../static/img/video-preview.jpg" alt="Превью видео">
+                        <img src="/static/img/video-preview.jpg" alt="Превью видео">
                         <button class="play-pill">▷ Смотреть · 00:15</button>
                     </div>
 
@@ -145,9 +133,9 @@
 
     <footer class="footer-mini">
         <div class="container footer-mini-inner">
-            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
-            <a href="index.html" class="desktop-only">Другая сессия ↗</a>
-            <a href="index.html#faq">Поддержка ↗</a>
+            <div><a href="/" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <a href="/" class="desktop-only">Другая сессия ↗</a>
+            <a href="/#faq">Поддержка ↗</a>
         </div>
     </footer>
 
@@ -160,9 +148,9 @@
             <p style="font-size: 14px; color: var(--text-secondary);">Публичная ссылка на фотографии сессии.</p>
 
             <div class="share-session-card">
-                <img src="../static/img/frame-01.jpg" alt="Сессия K7M2X9">
+                <img src="{{ photos[0].file_url if photos else '/static/img/frame-01.jpg' }}" alt="Сессия {{ sess.id }}">
                 <div>
-                    <div class="share-session-title">Сессия K7M2X9</div>
+                    <div class="share-session-title">Сессия {{ sess.id }}</div>
                     <div class="share-session-meta">3 фотографии · 6 декабря 2026</div>
                 </div>
             </div>
@@ -180,7 +168,7 @@
                 <span>После этого ссылка перестанет открываться.</span>
             </div>
 
-            <input type="text" class="share-link-input" id="shareUrlInput" value="shchelk.example/share/demo7day" readonly>
+            <input type="text" class="share-link-input" id="shareUrlInput" value="{% if share %}{{ request.host_url }}share/{{ share.token }}{% else %}ссылка ещё не создана{% endif %}" readonly>
             <p class="share-hint">Любой, у кого есть ссылка, получит выбранные разрешения. Ссылку можно отозвать раньше.</p>
             <button class="btn btn-burgundy-pill btn-full" id="copyShareBtn" onclick="copyShareLink()">Скопировать ссылку</button>
             <div class="share-created">Создана 6 декабря</div>

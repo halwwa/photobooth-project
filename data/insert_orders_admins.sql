@@ -1,11 +1,13 @@
 USE photobooth_db;
 
 INSERT INTO templates (name, category, preview_url, style_params, usage_count, activeness) VALUES
-('Ретро', 'рамка', '/img/retro.jpg', '{"color":"sepia"}', 150, TRUE),
-('Праздник', 'рамка', '/img/holiday.jpg', '{"color":"gold"}', 300, TRUE),
-('Минимализм', 'стиль', '/img/minimal.jpg', '{"color":"white"}', 80, TRUE),
-('Коллаж 4 фото', 'коллаж', '/img/collage4.jpg', '{"grid":"2x2"}', 210, TRUE),
-('Новогодний', 'рамка', '/img/newyear.jpg', '{"color":"blue"}', 400, TRUE);
+('The original', 'рамка', '/static/img/tpl-original.png', '{"color":"white"}', 124, TRUE),
+('Cherry', 'рамка', '/static/img/tpl-cherry.png', '{"color":"red"}', 98, TRUE),
+('Matcha', 'рамка', '/static/img/tpl-matcha.png', '{"color":"green"}', 76, TRUE),
+('Midnight', 'стиль', '/static/img/tpl-midnight.png', '{"color":"dark"}', 54, TRUE),
+('Lavender', 'коллаж', '/static/img/tpl-lavender.png', '{"color":"purple"}', 41, TRUE),
+('Peach', 'коллаж', '/static/img/tpl-peach.png', '{"color":"peach"}', 38, TRUE),
+('Sky', 'стиль', '/static/img/tpl-sky.png', '{"color":"blue"}', 29, TRUE);
 
 INSERT INTO sessions (qr_token, template_id, created_at, expired_at) VALUES
 ('qr_retro_001', 1, NOW(), DATE_ADD(NOW(), INTERVAL 30 DAY)),

@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Админка — Шаблоны и статистика — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
             <div style="display: flex; align-items: baseline; gap: 6px;">
-                <a href="index.html" class="logo">щёлк!</a>
+                <a href="/" class="logo">щёлк!</a>
                 <span class="admin-badge">/ admin</span>
             </div>
             <div class="admin-header-links">
-                <a href="index.html">Открыть сайт ↗</a>
-                <a href="admin_login.html" class="logout-link">Выйти</a>
+                <a href="/">Открыть сайт ↗</a>
+                <a href="/admin/logout" class="logout-link">Выйти</a>
             </div>
         </div>
     </header>
@@ -48,7 +48,7 @@
 
         <div class="section-header" style="margin-bottom: 18px;">
             <h2 class="section-title" style="font-size: 28px;">Шаблоны · <span id="totalCount">8</span></h2>
-            <a href="admin_new.html" class="btn btn-burgundy-pill">+ Добавить шаблон</a>
+            <a href="/admin/dashboard" class="btn btn-burgundy-pill">+ Добавить шаблон</a>
         </div>
 
         <div class="catalog-toolbar" style="margin-bottom: 20px;">
@@ -83,56 +83,56 @@
                         <td style="color: var(--text-secondary);">Рамки</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">124</div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="cherry" data-cat="Рамки" data-status="Опубликован">
                         <td><strong>Cherry</strong></td>
                         <td style="color: var(--text-secondary);">Рамки</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">98</div><div class="progress-bar"><div class="progress-fill" style="width: 79%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="matcha" data-cat="Рамки" data-status="Опубликован">
                         <td><strong>Matcha</strong></td>
                         <td style="color: var(--text-secondary);">Рамки</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">76</div><div class="progress-bar"><div class="progress-fill" style="width: 61%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="midnight" data-cat="Стили" data-status="Опубликован">
                         <td><strong>Midnight</strong></td>
                         <td style="color: var(--text-secondary);">Стили</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">64</div><div class="progress-bar"><div class="progress-fill" style="width: 52%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="lavender" data-cat="Коллажи" data-status="Опубликован">
                         <td><strong>Lavender</strong></td>
                         <td style="color: var(--text-secondary);">Коллажи</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">48</div><div class="progress-bar"><div class="progress-fill" style="width: 39%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="peach" data-cat="Коллажи" data-status="Опубликован">
                         <td><strong>Peach</strong></td>
                         <td style="color: var(--text-secondary);">Коллажи</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">36</div><div class="progress-bar"><div class="progress-fill" style="width: 29%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="sky" data-cat="Стили" data-status="Опубликован">
                         <td><strong>Sky</strong></td>
                         <td style="color: var(--text-secondary);">Стили</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
                         <td class="progress-cell"><div class="progress-num">25</div><div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                     <tr data-name="butter" data-cat="Рамки" data-status="Скрыт">
                         <td><strong>Butter</strong></td>
                         <td style="color: var(--text-secondary);">Рамки</td>
                         <td class="status-cell" style="color: var(--text-secondary);">Скрыт</td>
                         <td class="progress-cell"><div class="progress-num">12</div><div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div></td>
-                        <td><div class="action-links"><a href="admin_edit.html" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Показать</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Показать</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
                     </tr>
                 </tbody>
             </table>
@@ -143,7 +143,7 @@
 
     <footer class="footer-mini">
         <div class="container footer-mini-inner">
-            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <div><a href="/" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
             <span style="color: var(--text-secondary);">Панель администратора</span>
         </div>
     </footer>

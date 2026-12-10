@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Фотографии из фотобудки — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo">щёлк!</a>
-            <a href="index.html" class="link-arrow">О кафе ↗</a>
+            <a href="/" class="logo">щёлк!</a>
+            <a href="/" class="link-arrow">О кафе ↗</a>
         </div>
     </header>
 
@@ -23,7 +23,7 @@
         <div class="session-header">
             <div>
                 <h1 class="session-title">Фотографии из фотобудки</h1>
-                <p class="session-meta">6 декабря 2026 · 3 фотографии · Шаблон The original</p>
+                <p class="session-meta">{{ photos|length }} фотографии · Шаблон {{ template_name }}</p>
             </div>
             <div class="session-actions">
                 <a href="#" class="btn btn-burgundy-pill">Скачать все фото · ZIP ↓</a>
@@ -31,32 +31,20 @@
         </div>
 
         <div class="info-banner info-banner-flex">
-            <span>Ссылка действует до 13 декабря 2026 · 7 дней</span>
+            <span>Ссылка действует до {{ link.expired_at.strftime("%d.%m.%Y") }} · 7 дней</span>
             <strong>Просмотр и скачивание</strong>
         </div>
 
         <div class="frames-grid" style="margin-bottom: 20px;">
+            {% for p in photos %}
             <div class="frame-card">
-                <img src="../static/img/frame-01.jpg" alt="Кадр 01">
+                <img src="{{ p.file_url }}" alt="Кадр {{ '%02d' % p.sort_order }}">
                 <div class="frame-footer">
-                    <span>Кадр 01</span>
-                    <a href="#" class="frame-download">Скачать JPG ↓</a>
+                    <span>Кадр {{ '%02d' % p.sort_order }}</span>
+                    <a href="{{ p.file_url }}" download class="frame-download">Скачать JPG ↓</a>
                 </div>
             </div>
-            <div class="frame-card">
-                <img src="../static/img/frame-02.jpg" alt="Кадр 02">
-                <div class="frame-footer">
-                    <span>Кадр 02</span>
-                    <a href="#" class="frame-download">Скачать JPG ↓</a>
-                </div>
-            </div>
-            <div class="frame-card">
-                <img src="../static/img/frame-03.jpg" alt="Кадр 03">
-                <div class="frame-footer">
-                    <span>Кадр 03</span>
-                    <a href="#" class="frame-download">Скачать JPG ↓</a>
-                </div>
-            </div>
+            {% endfor %}
         </div>
 
         <div class="frames-note">
@@ -66,8 +54,8 @@
 
     <footer class="footer-mini">
         <div class="container footer-mini-inner">
-            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
-            <a href="index.html#faq">Поддержка ↗</a>
+            <div><a href="/" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <a href="/#faq">Поддержка ↗</a>
         </div>
     </footer>
 

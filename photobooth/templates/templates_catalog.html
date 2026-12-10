@@ -4,27 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Шаблоны фотополосок — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
-            <a href="index.html" class="logo">щёлк!</a>
+            <a href="/" class="logo">щёлк!</a>
             <nav class="nav">
-                <a href="index.html#about">О кафе</a>
-                <a href="index.html#tariffs">Тарифы</a>
-                <a href="templates_catalog.html" style="color: var(--accent-burgundy); font-weight: 500;">Шаблоны</a>
-                <a href="index.html#how-it-works">Как это работает</a>
-                <a href="index.html#faq">Вопросы</a>
+                <a href="/#about">О кафе</a>
+                <a href="/#tariffs">Тарифы</a>
+                <a href="/templates" style="color: var(--accent-burgundy); font-weight: 500;">Шаблоны</a>
+                <a href="/#how-it-works">Как это работает</a>
+                <a href="/#faq">Вопросы</a>
             </nav>
-            <a href="session.html" class="btn btn-dark">Мои снимки ↗</a>
+            <a href="/s/qr_retro_001" class="btn btn-dark">Мои снимки ↗</a>
         </div>
     </header>
 
     <main class="container">
         <div class="breadcrumbs">
-            <a href="index.html">Главная</a> / <span>Шаблоны</span>
+            <a href="/">Главная</a> / <span>Шаблоны</span>
         </div>
 
         <div class="catalog-header">
@@ -37,7 +37,7 @@
 
         <div class="catalog-toolbar">
             <div class="filter-pills">
-                <button class="pill active" onclick="filterCatalog('all', this)">Все · 7</button>
+                <button class="pill active" onclick="filterCatalog('all', this)">Все · {{ total }}</button>
                 <button class="pill" onclick="filterCatalog('frames', this)">Рамки</button>
                 <button class="pill" onclick="filterCatalog('collages', this)">Коллажи</button>
                 <button class="pill" onclick="filterCatalog('styles', this)">Стили</button>
@@ -57,41 +57,20 @@
             </div>
 
             <div class="top3-grid">
-                <div class="catalog-item" data-category="frames" data-name="the original">
-                    <div class="catalog-preview" style="background: #E3DDD3;" onclick="openPreview('The original', '../static/img/tpl-original.png')">
-                        <span class="badge badge-hit">№ 1 · 124 выбора</span>
-                        <img src="../static/img/tpl-original.png" alt="The original">
+                {% set colors = ['#E3DDD3', '#EFE0DF', '#DFE3D8'] %}
+                {% for t in top3 %}
+                <div class="catalog-item" data-category="{{ t.ui_category }}" data-name="{{ t.name.lower() }}">
+                    <div class="catalog-preview" style="background: {{ colors[loop.index0] }};" onclick="openPreview('{{ t.name }}', '{{ t.preview_url }}')">
+                        <span class="badge{% if loop.first %} badge-hit{% endif %}">№ {{ loop.index }} · {{ t.usage_count }} выборов</span>
+                        <img src="{{ t.preview_url }}" alt="{{ t.name }}">
                     </div>
                     <div class="template-info-top">
-                        <span>The original</span>
-                        <span class="zoom-link" onclick="openPreview('The original', '../static/img/tpl-original.png')">Увеличить ↗</span>
+                        <span>{{ t.name }}</span>
+                        <span class="zoom-link" onclick="openPreview('{{ t.name }}', '{{ t.preview_url }}')">Увеличить ↗</span>
                     </div>
-                    <p class="template-desc">Рамка · 3 кадра</p>
+                    <p class="template-desc">{{ t.category_title }} · 3 кадра</p>
                 </div>
-
-                <div class="catalog-item" data-category="frames" data-name="cherry">
-                    <div class="catalog-preview" style="background: #EFE0DF;" onclick="openPreview('Cherry', '../static/img/tpl-cherry.png')">
-                        <span class="badge">№ 2 · 98 выборов</span>
-                        <img src="../static/img/tpl-cherry.png" alt="Cherry">
-                    </div>
-                    <div class="template-info-top">
-                        <span>Cherry</span>
-                        <span class="zoom-link" onclick="openPreview('Cherry', '../static/img/tpl-cherry.png')">Увеличить ↗</span>
-                    </div>
-                    <p class="template-desc">Рамка · 3 кадра</p>
-                </div>
-
-                <div class="catalog-item" data-category="frames" data-name="matcha">
-                    <div class="catalog-preview" style="background: #DFE3D8;" onclick="openPreview('Matcha', '../static/img/tpl-matcha.png')">
-                        <span class="badge">№ 3 · 76 выборов</span>
-                        <img src="../static/img/tpl-matcha.png" alt="Matcha">
-                    </div>
-                    <div class="template-info-top">
-                        <span>Matcha</span>
-                        <span class="zoom-link" onclick="openPreview('Matcha', '../static/img/tpl-matcha.png')">Увеличить ↗</span>
-                    </div>
-                    <p class="template-desc">Рамка · 3 кадра</p>
-                </div>
+                {% endfor %}
             </div>
         </section>
 
@@ -102,59 +81,28 @@
             </div>
 
             <div class="templates-grid">
-                <div class="catalog-item" data-category="styles" data-name="midnight">
-                    <div class="catalog-preview" style="background: #DDDDE3;" onclick="openPreview('Midnight', '../static/img/tpl-midnight.png')">
-                        <span class="badge">♡</span>
-                        <img src="../static/img/tpl-midnight.png" alt="Midnight">
+                {% set colors = ['#DDDDE3', '#E4DFEC', '#F0E3DA', '#DCE6EC'] %}
+                {% for t in others %}
+                <div class="catalog-item" data-category="{{ t.ui_category }}" data-name="{{ t.name.lower() }}">
+                    <div class="catalog-preview" style="background: {{ colors[loop.index0 % 4] }};" onclick="openPreview('{{ t.name }}', '{{ t.preview_url }}')">
+                        <img src="{{ t.preview_url }}" alt="{{ t.name }}">
                     </div>
                     <div class="template-info-top">
-                        <span>Midnight</span>
-                        <span class="zoom-link" onclick="openPreview('Midnight', '../static/img/tpl-midnight.png')">Увеличить ↗</span>
+                        <span>{{ t.name }}</span>
+                        <span class="zoom-link" onclick="openPreview('{{ t.name }}', '{{ t.preview_url }}')">Увеличить ↗</span>
                     </div>
-                    <p class="template-desc">Стиль · 3 кадра</p>
+                    <p class="template-desc">{{ t.category_title }} · 3 кадра</p>
                 </div>
-
-                <div class="catalog-item" data-category="collages" data-name="lavender">
-                    <div class="catalog-preview" style="background: #E4DFEC;" onclick="openPreview('Lavender', '../static/img/tpl-lavender.png')">
-                        <img src="../static/img/tpl-lavender.png" alt="Lavender">
-                    </div>
-                    <div class="template-info-top">
-                        <span>Lavender</span>
-                        <span class="zoom-link" onclick="openPreview('Lavender', '../static/img/tpl-lavender.png')">Увеличить ↗</span>
-                    </div>
-                    <p class="template-desc">Коллаж · 3 кадра</p>
-                </div>
-
-                <div class="catalog-item" data-category="collages" data-name="peach">
-                    <div class="catalog-preview" style="background: #F0E3DA;" onclick="openPreview('Peach', '../static/img/tpl-peach.png')">
-                        <img src="../static/img/tpl-peach.png" alt="Peach">
-                    </div>
-                    <div class="template-info-top">
-                        <span>Peach</span>
-                        <span class="zoom-link" onclick="openPreview('Peach', '../static/img/tpl-peach.png')">Увеличить ↗</span>
-                    </div>
-                    <p class="template-desc">Коллаж · 3 кадра</p>
-                </div>
-
-                <div class="catalog-item" data-category="styles" data-name="sky">
-                    <div class="catalog-preview" style="background: #DCE6EC;" onclick="openPreview('Sky', '../static/img/tpl-sky.png')">
-                        <img src="../static/img/tpl-sky.png" alt="Sky">
-                    </div>
-                    <div class="template-info-top">
-                        <span>Sky</span>
-                        <span class="zoom-link" onclick="openPreview('Sky', '../static/img/tpl-sky.png')">Увеличить ↗</span>
-                    </div>
-                    <p class="template-desc">Стиль · 3 кадра</p>
-                </div>
+                {% endfor %}
             </div>
         </section>
     </main>
 
     <footer class="footer-mini">
         <div class="container footer-mini-inner">
-            <div><a href="index.html" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
-            <a href="session.html">Вернуться к сессии ↗</a>
-            <a href="index.html#faq">Поддержка ↗</a>
+            <div><a href="/" class="logo">щёлк!</a> <span style="color: var(--text-secondary); margin-left: 6px;">© 2026</span></div>
+            <a href="/s/qr_retro_001">Вернуться к сессии ↗</a>
+            <a href="/#faq">Поддержка ↗</a>
         </div>
     </footer>
 

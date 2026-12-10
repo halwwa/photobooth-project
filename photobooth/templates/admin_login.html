@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вход администратора — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <div class="center-screen">
         <div class="card auth-box" style="background: var(--bg-light); padding: 40px 36px; border-radius: 24px;">
-            <a href="index.html" class="logo" style="font-size: 26px;">щёлк!</a>
+            <a href="/" class="logo" style="font-size: 26px;">щёлк!</a>
 
             <h1 style="font-size: 24px; font-weight: 600; margin-top: 16px; margin-bottom: 6px;">
                 Вход администратора
@@ -19,15 +19,18 @@
                 Управление шаблонами и статистикой
             </p>
 
-            <form action="admin_dashboard.html" method="get">
+            <form action="/admin" method="post">
+                {% if error %}
+                <p style="color: var(--accent-burgundy); font-size: 13px; margin-bottom: 16px;">{{ error }}</p>
+                {% endif %}
                 <div class="form-group">
                     <label class="form-label" for="login">Логин</label>
-                    <input class="form-input" type="text" id="login" name="login" value="admin" required style="background: #FFFFFF;">
+                    <input class="form-input" type="text" id="login" name="login" placeholder="anna.sobinina13@gmail.com" required style="background: #FFFFFF;">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 24px;">
                     <label class="form-label" for="password">Пароль</label>
-                    <input class="form-input" type="password" id="password" name="password" value="•••••••••••" required style="background: #FFFFFF;">
+                    <input class="form-input" type="password" id="password" name="password" placeholder="hash1" required style="background: #FFFFFF;">
                 </div>
 
                 <button type="submit" class="btn btn-burgundy-pill btn-full">Войти</button>

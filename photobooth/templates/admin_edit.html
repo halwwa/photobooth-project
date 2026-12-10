@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Редактировать шаблон — Щёлк!</title>
-    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
     <main class="container" style="padding-top: 32px;">
         <div class="breadcrumbs">
-            <a href="admin_dashboard.html">Админка</a> / <a href="admin_dashboard.html">Шаблоны</a> / <span id="crumbName">The original</span>
+            <a href="/admin/dashboard">Админка</a> / <a href="/admin/dashboard">Шаблоны</a> / <span id="crumbName">The original</span>
         </div>
 
         <h1 class="session-title" style="margin-bottom: 28px;">Редактировать шаблон</h1>
@@ -60,7 +60,7 @@
             <div>
                 <div class="editor-preview-title">Превью в витрине</div>
                 <div class="editor-preview-box">
-                    <img id="previewImg" src="../static/img/tpl-original.png" alt="Превью шаблона">
+                    <img id="previewImg" src="/static/img/tpl-original.png" alt="Превью шаблона">
                 </div>
                 <div class="editor-preview-name" id="previewName">The original</div>
                 <div class="editor-preview-meta" id="previewMeta">Рамки · 124 выбора</div>
@@ -72,11 +72,11 @@
         <div class="container editor-footer-inner">
             <div class="editor-footer-group">
                 <button type="button" class="btn btn-soft-gray" id="toggleHideBtn" onclick="toggleEditStatus()">Скрыть</button>
-                <a href="admin_dashboard.html" class="btn btn-soft-pink" onclick="return confirm('Удалить этот шаблон?')">Удалить шаблон</a>
+                <a href="/admin/dashboard" class="btn btn-soft-pink" onclick="return confirm('Удалить этот шаблон?')">Удалить шаблон</a>
             </div>
             <div class="editor-footer-group">
-                <a href="admin_dashboard.html" class="btn btn-soft-gray">Отмена</a>
-                <a href="admin_dashboard.html" class="btn btn-burgundy-pill">Сохранить</a>
+                <a href="/admin/dashboard" class="btn btn-soft-gray">Отмена</a>
+                <a href="/admin/dashboard" class="btn btn-burgundy-pill">Сохранить</a>
             </div>
         </div>
     </div>
