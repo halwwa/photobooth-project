@@ -24,31 +24,39 @@
     <main class="container" style="padding-top: 16px; padding-bottom: 64px;">
         <div class="section-header" style="margin-bottom: 20px;">
             <h1 class="section-title" style="font-size: 32px;">Статистика популярности</h1>
-            <span class="section-note">Демо-данные · за всё время</span>
+            <span class="section-note">Данные из БД · за всё время</span>
         </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for m in messages %}
+                <div class="info-banner" style="background: var(--accent-pink); margin-bottom: 16px;">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
         <div class="stats-grid">
             <div class="stat-card pink">
-                <div class="stat-value">483</div>
+                <div class="stat-value">{{ stats.total_usage }}</div>
                 <div class="stat-label">Выборов шаблонов</div>
             </div>
             <div class="stat-card green">
-                <div class="stat-value" id="publishedCount">7</div>
+                <div class="stat-value" id="publishedCount">{{ stats.published }}</div>
                 <div class="stat-label">Опубликовано</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value" id="hiddenCount">1</div>
-                <div class="stat-label">Скрыт</div>
+                <div class="stat-value" id="hiddenCount">{{ stats.hidden }}</div>
+                <div class="stat-label">Скрыто</div>
             </div>
             <div class="stat-card gray">
-                <div class="stat-value text-sm">The original</div>
+                <div class="stat-value text-sm">{{ top_name }}</div>
                 <div class="stat-label">Самый популярный</div>
             </div>
         </div>
 
         <div class="section-header" style="margin-bottom: 18px;">
-            <h2 class="section-title" style="font-size: 28px;">Шаблоны · <span id="totalCount">8</span></h2>
-            <a href="/admin/dashboard" class="btn btn-burgundy-pill">+ Добавить шаблон</a>
+            <h2 class="section-title" style="font-size: 28px;">Шаблоны · <span id="totalCount">{{ stats.total }}</span></h2>
+            <a href="/admin/new" class="btn btn-burgundy-pill">+ Добавить шаблон</a>
         </div>
 
         <div class="catalog-toolbar" style="margin-bottom: 20px;">
@@ -78,67 +86,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr data-name="the original" data-cat="Рамки" data-status="Опубликован">
-                        <td><strong>The original</strong></td>
-                        <td style="color: var(--text-secondary);">Рамки</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">124</div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
+                    {% for t in templates %}
+                    <tr data-name="{{ t.name.lower() }}" data-cat="{{ t.category_plural }}" data-status="{{ 'Опубликован' if t.activeness else 'Скрыт' }}">
+                        <td><strong>{{ t.name }}</strong></td>
+                        <td style="color: var(--text-secondary);">{{ t.category_plural }}</td>
+                        <td class="status-cell" style="color: var(--text-secondary);">{{ 'Опубликован' if t.activeness else 'Скрыт' }}</td>
+                        <td class="progress-cell"><div class="progress-num">{{ t.usage_count }}</div><div class="progress-bar"><div class="progress-fill" style="width: {{ (t.usage_count * 100 / max_usage) | round | int }}%;"></div></div></td>
+                        <td><div class="action-links">
+                            <a href="/admin/edit/{{ t.id }}" class="action-btn edit">Править</a>
+                            <form action="/admin/template/{{ t.id }}/toggle" method="post" style="display: inline;">
+                                <button type="submit" class="action-btn">{{ 'Скрыть' if t.activeness else 'Показать' }}</button>
+                            </form>
+                            <form action="/admin/template/{{ t.id }}/delete" method="post" style="display: inline;" onsubmit="return confirm('Удалить этот шаблон?')">
+                                <button type="submit" class="action-btn delete">Удалить</button>
+                            </form>
+                        </div></td>
                     </tr>
-                    <tr data-name="cherry" data-cat="Рамки" data-status="Опубликован">
-                        <td><strong>Cherry</strong></td>
-                        <td style="color: var(--text-secondary);">Рамки</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">98</div><div class="progress-bar"><div class="progress-fill" style="width: 79%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="matcha" data-cat="Рамки" data-status="Опубликован">
-                        <td><strong>Matcha</strong></td>
-                        <td style="color: var(--text-secondary);">Рамки</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">76</div><div class="progress-bar"><div class="progress-fill" style="width: 61%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="midnight" data-cat="Стили" data-status="Опубликован">
-                        <td><strong>Midnight</strong></td>
-                        <td style="color: var(--text-secondary);">Стили</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">64</div><div class="progress-bar"><div class="progress-fill" style="width: 52%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="lavender" data-cat="Коллажи" data-status="Опубликован">
-                        <td><strong>Lavender</strong></td>
-                        <td style="color: var(--text-secondary);">Коллажи</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">48</div><div class="progress-bar"><div class="progress-fill" style="width: 39%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="peach" data-cat="Коллажи" data-status="Опубликован">
-                        <td><strong>Peach</strong></td>
-                        <td style="color: var(--text-secondary);">Коллажи</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">36</div><div class="progress-bar"><div class="progress-fill" style="width: 29%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="sky" data-cat="Стили" data-status="Опубликован">
-                        <td><strong>Sky</strong></td>
-                        <td style="color: var(--text-secondary);">Стили</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Опубликован</td>
-                        <td class="progress-cell"><div class="progress-num">25</div><div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Скрыть</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
-                    <tr data-name="butter" data-cat="Рамки" data-status="Скрыт">
-                        <td><strong>Butter</strong></td>
-                        <td style="color: var(--text-secondary);">Рамки</td>
-                        <td class="status-cell" style="color: var(--text-secondary);">Скрыт</td>
-                        <td class="progress-cell"><div class="progress-num">12</div><div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div></td>
-                        <td><div class="action-links"><a href="/admin/dashboard" class="action-btn edit">Править</a><button class="action-btn" onclick="toggleStatus(this)">Показать</button><button class="action-btn delete" onclick="deleteRow(this)">Удалить</button></div></td>
-                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
 
-        <p class="section-note" id="tableCounter">Показано 8 из 8 · Скрытые шаблоны не отображаются в публичной витрине.</p>
+        <p class="section-note" id="tableCounter">Показано {{ stats.total }} из {{ stats.total }} · Скрытые шаблоны не отображаются в публичной витрине.</p>
     </main>
 
     <footer class="footer-mini">
@@ -167,21 +136,6 @@
                     document.getElementById('tableCounter').textContent = `Показано ${shown} из ${rows.length} · Скрытые шаблоны не отображаются в публичной витрине.`;
                 }
 
-                function toggleStatus(btn) {
-                    const row = btn.closest('tr');
-                    const isPub = row.dataset.status === 'Опубликован';
-                    row.dataset.status = isPub ? 'Скрыт' : 'Опубликован';
-                    row.querySelector('.status-cell').textContent = row.dataset.status;
-                    btn.textContent = isPub ? 'Показать' : 'Скрыть';
-                    filterAdminTable();
-                }
-
-                function deleteRow(btn) {
-                    if (confirm('Удалить этот шаблон?')) {
-                        btn.closest('tr').remove();
-                        filterAdminTable();
-                    }
-                }
     </script>
 </body>
 </html>

@@ -9,11 +9,13 @@
     python app.py
     # открыть http://127.0.0.1:5000/
 """
+import os
 from datetime import datetime
 
 import mysql.connector
-from flask import (Flask, abort, redirect, render_template, request, session,
-                   url_for)
+from flask import (Flask, abort, flash, redirect, render_template, request,
+                   session, url_for)
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = 'photobooth-secret-change-me'
@@ -22,13 +24,47 @@ app.secret_key = 'photobooth-secret-change-me'
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
-    'password': 'пароль',
+    'password': '123456789',
     'database': 'photobooth_db',
+    # обход бага C-расширения коннектора на Python 3.14:
+    # без этого параметра вместо нормальной ошибки падает RuntimeError
+    'use_pure': True,
 }
 
 # Категории в БД -> категории фильтров на сайте
 CATEGORY_MAP = {'рамка': 'frames', 'коллаж': 'collages', 'стиль': 'styles'}
 CATEGORY_TITLE = {'рамка': 'Рамка', 'коллаж': 'Коллаж', 'стиль': 'Стиль'}
+CATEGORY_PLURAL = {'рамка': 'Рамки', 'коллаж': 'Коллажи', 'стиль': 'Стили'}
+# Категории из форм админки -> значения в БД
+CATEGORY_DB = {'Рамки': 'рамка', 'Коллажи': 'коллаж', 'Стили': 'стиль'}
+
+# Куда сохранять загружаемые превью шаблонов
+UPLOAD_DIR = os.path.join(app.static_folder, 'img')
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
+
+
+def execute(sql, params=()):
+    """Выполняет INSERT/UPDATE/DELETE и делает commit."""
+    conn = mysql.connector.connect(**DB_CONFIG)
+    try:
+        cur = conn.cursor()
+        cur.execute(sql, params)
+        conn.commit()
+        return cur.lastrowid
+    finally:
+        conn.close()
+
+
+def save_preview(file_storage):
+    """Сохраняет загруженное превью в static/img, возвращает URL или None."""
+    if not file_storage or not file_storage.filename:
+        return None
+    ext = file_storage.filename.rsplit('.', 1)[-1].lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        return None
+    filename = 'tpl-' + secure_filename(file_storage.filename)
+    file_storage.save(os.path.join(UPLOAD_DIR, filename))
+    return '/static/img/' + filename
 
 
 def query(sql, params=(), one=False):
@@ -50,6 +86,7 @@ def with_ui_category(templates):
     for t in templates:
         t['ui_category'] = CATEGORY_MAP.get(t['category'], 'styles')
         t['category_title'] = CATEGORY_TITLE.get(t['category'], 'Стиль')
+        t['category_plural'] = CATEGORY_PLURAL.get(t['category'], 'Стили')
     return templates
 
 
@@ -147,13 +184,96 @@ def admin_login():
 def admin_dashboard():
     if 'admin_id' not in session:
         return redirect(url_for('admin_login'))
-    templates = query("SELECT * FROM templates ORDER BY usage_count DESC")
+    templates = with_ui_category(query(
+        "SELECT * FROM templates ORDER BY usage_count DESC"))
     stats = query(
         "SELECT COUNT(*) AS total, "
-        "SUM(activeness = TRUE) AS active FROM templates", one=True)
+        "COALESCE(SUM(usage_count), 0) AS total_usage, "
+        "SUM(activeness = TRUE) AS published, "
+        "SUM(activeness = FALSE) AS hidden "
+        "FROM templates", one=True)
+    top = query(
+        "SELECT name FROM templates ORDER BY usage_count DESC LIMIT 1",
+        one=True)
+    max_usage = max((t['usage_count'] for t in templates), default=1) or 1
     return render_template('admin_dashboard.html',
                            templates=templates, stats=stats,
+                           top_name=top['name'] if top else '—',
+                           max_usage=max_usage,
                            admin_name=session.get('admin_name'))
+
+
+# --- Скрыть / показать шаблон (меняет activeness в БД) ---
+@app.route('/admin/template/<int:tid>/toggle', methods=['POST'])
+def admin_toggle_template(tid):
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+    execute("UPDATE templates SET activeness = NOT activeness WHERE id = %s",
+            (tid,))
+    return redirect(url_for('admin_dashboard'))
+
+
+# --- Удалить шаблон ---
+@app.route('/admin/template/<int:tid>/delete', methods=['POST'])
+def admin_delete_template(tid):
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+    try:
+        execute("DELETE FROM templates WHERE id = %s", (tid,))
+    except mysql.connector.IntegrityError:
+        # шаблон используется в сессиях — FK не даёт удалить
+        flash('Нельзя удалить: шаблон уже использовался в сессиях. '
+              'Скройте его вместо удаления.')
+    return redirect(url_for('admin_dashboard'))
+
+
+# --- Добавить шаблон ---
+@app.route('/admin/new', methods=['GET', 'POST'])
+def admin_new_template():
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        category = CATEGORY_DB.get(request.form.get('category'), 'рамка')
+        description = request.form.get('description', '').strip()
+        preview_url = save_preview(request.files.get('preview'))
+        if not name or not preview_url:
+            flash('Нужны название и изображение превью.')
+            return redirect(url_for('admin_new_template'))
+        execute(
+            "INSERT INTO templates (name, category, preview_url, style_params) "
+            "VALUES (%s, %s, %s, %s)",
+            (name, category, preview_url, description))
+        return redirect(url_for('admin_dashboard'))
+    return render_template('admin_new.html')
+
+
+# --- Редактировать шаблон ---
+@app.route('/admin/edit/<int:tid>', methods=['GET', 'POST'])
+def admin_edit_template(tid):
+    if 'admin_id' not in session:
+        return redirect(url_for('admin_login'))
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        category = CATEGORY_DB.get(request.form.get('category'), 'рамка')
+        description = request.form.get('description', '').strip()
+        preview_url = save_preview(request.files.get('preview'))
+        if preview_url:
+            execute(
+                "UPDATE templates SET name = %s, category = %s, "
+                "style_params = %s, preview_url = %s WHERE id = %s",
+                (name, category, description, preview_url, tid))
+        else:
+            execute(
+                "UPDATE templates SET name = %s, category = %s, "
+                "style_params = %s WHERE id = %s",
+                (name, category, description, tid))
+        return redirect(url_for('admin_dashboard'))
+    t = query("SELECT * FROM templates WHERE id = %s", (tid,), one=True)
+    if not t:
+        abort(404)
+    t['category_plural'] = CATEGORY_PLURAL.get(t['category'], 'Стили')
+    return render_template('admin_edit.html', t=t)
 
 
 @app.route('/admin/logout')

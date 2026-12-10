@@ -10,49 +10,49 @@
 
     <main class="container" style="padding-top: 32px;">
         <div class="breadcrumbs">
-            <a href="/admin/dashboard">Админка</a> / <a href="/admin/dashboard">Шаблоны</a> / <span id="crumbName">The original</span>
+            <a href="/admin/dashboard">Админка</a> / <a href="/admin/dashboard">Шаблоны</a> / <span id="crumbName">{{ t.name }}</span>
         </div>
 
         <h1 class="session-title" style="margin-bottom: 28px;">Редактировать шаблон</h1>
 
-        <form action="admin_dashboard.html" method="get" class="editor-grid">
+        <form id="editTplForm" action="/admin/edit/{{ t.id }}" method="post" enctype="multipart/form-data" class="editor-grid">
             <!-- Левая колонка формы -->
             <div>
                 <div class="editor-field">
                     <label class="editor-label" for="tplName">Название *</label>
-                    <input type="text" id="tplName" class="editor-input" value="The original" required oninput="updateLivePreview()">
+                    <input type="text" id="tplName" name="name" class="editor-input" value="{{ t.name }}" required oninput="updateLivePreview()">
                 </div>
 
                 <div class="editor-field">
                     <label class="editor-label" for="tplCat">Категория *</label>
-                    <select id="tplCat" class="editor-select" onchange="updateLivePreview()">
-                        <option value="Рамки" selected>Рамки</option>
-                        <option value="Коллажи">Коллажи</option>
-                        <option value="Стили">Стили</option>
+                    <select id="tplCat" name="category" class="editor-select" onchange="updateLivePreview()">
+                        <option value="Рамки" {% if t.category_plural == 'Рамки' %}selected{% endif %}>Рамки</option>
+                        <option value="Коллажи" {% if t.category_plural == 'Коллажи' %}selected{% endif %}>Коллажи</option>
+                        <option value="Стили" {% if t.category_plural == 'Стили' %}selected{% endif %}>Стили</option>
                     </select>
                 </div>
 
                 <div class="editor-field">
                     <label class="editor-label" for="tplDesc">Описание</label>
-                    <textarea id="tplDesc" class="editor-textarea">Белая рамка, три фотографии&#10;и подпись «щёлк!» внизу.</textarea>
+                    <textarea id="tplDesc" name="description" class="editor-textarea">{{ t.style_params or '' }}</textarea>
                 </div>
 
                 <div class="editor-field">
-                    <label class="editor-label">Изображение превью *</label>
+                    <label class="editor-label">Изображение превью</label>
                     <div class="upload-box">
-                        <div class="upload-file-name" id="fileName">original.png</div>
-                        <div class="upload-file-hint">PNG или JPG · до 10 МБ</div>
-                        <input type="file" id="fileInput" accept="image/png, image/jpeg" style="display: none;" onchange="previewFile(this)">
+                        <div class="upload-file-name" id="fileName">{{ t.preview_url }}</div>
+                        <div class="upload-file-hint">PNG или JPG · до 10 МБ · оставьте пустым, чтобы не менять</div>
+                        <input type="file" id="fileInput" name="preview" accept="image/png, image/jpeg" style="display: none;" onchange="previewFile(this)">
                         <button type="button" class="btn btn-beige-sm" onclick="document.getElementById('fileInput').click()">Заменить изображение</button>
                     </div>
                 </div>
 
                 <div class="status-banner" id="statusBanner">
                     <div class="status-banner-head">
-                        <span class="status-dot" id="statusDot"></span>
-                        <span id="statusTitle">Опубликован</span>
+                        <span class="status-dot" id="statusDot" {% if not t.activeness %}style="background: #9A958C;"{% endif %}></span>
+                        <span id="statusTitle">{{ 'Опубликован' if t.activeness else 'Скрыт' }}</span>
                     </div>
-                    <p id="statusDesc">Отображается в витрине. Нажми «Скрыть», чтобы временно убрать шаблон без удаления.</p>
+                    <p id="statusDesc">{{ 'Отображается в витрине.' if t.activeness else 'Скрыт из публичной витрины.' }} Статус меняется кнопкой в таблице шаблонов.</p>
                 </div>
             </div>
 
@@ -60,10 +60,10 @@
             <div>
                 <div class="editor-preview-title">Превью в витрине</div>
                 <div class="editor-preview-box">
-                    <img id="previewImg" src="/static/img/tpl-original.png" alt="Превью шаблона">
+                    <img id="previewImg" src="{{ t.preview_url }}" alt="Превью шаблона">
                 </div>
-                <div class="editor-preview-name" id="previewName">The original</div>
-                <div class="editor-preview-meta" id="previewMeta">Рамки · 124 выбора</div>
+                <div class="editor-preview-name" id="previewName">{{ t.name }}</div>
+                <div class="editor-preview-meta" id="previewMeta">{{ t.category_plural }} · {{ t.usage_count }} выборов</div>
             </div>
         </form>
     </main>
@@ -71,25 +71,27 @@
     <div class="editor-footer-bar">
         <div class="container editor-footer-inner">
             <div class="editor-footer-group">
-                <button type="button" class="btn btn-soft-gray" id="toggleHideBtn" onclick="toggleEditStatus()">Скрыть</button>
-                <a href="/admin/dashboard" class="btn btn-soft-pink" onclick="return confirm('Удалить этот шаблон?')">Удалить шаблон</a>
+                <form action="/admin/template/{{ t.id }}/toggle" method="post">
+                    <button type="submit" class="btn btn-soft-gray">{{ 'Скрыть' if t.activeness else 'Опубликовать' }}</button>
+                </form>
+                <form action="/admin/template/{{ t.id }}/delete" method="post" onsubmit="return confirm('Удалить этот шаблон?')">
+                    <button type="submit" class="btn btn-soft-pink">Удалить шаблон</button>
+                </form>
             </div>
             <div class="editor-footer-group">
                 <a href="/admin/dashboard" class="btn btn-soft-gray">Отмена</a>
-                <a href="/admin/dashboard" class="btn btn-burgundy-pill">Сохранить</a>
+                <button type="submit" form="editTplForm" class="btn btn-burgundy-pill">Сохранить</button>
             </div>
         </div>
     </div>
 
     <script>
-        let isPublished = true;
-
         function updateLivePreview() {
             const name = document.getElementById('tplName').value || 'Без названия';
             const cat = document.getElementById('tplCat').value;
             document.getElementById('crumbName').textContent = name;
             document.getElementById('previewName').textContent = name;
-            document.getElementById('previewMeta').textContent = cat + ' · 124 выбора';
+            document.getElementById('previewMeta').textContent = cat + ' · {{ t.usage_count }} выборов';
         }
 
         function previewFile(input) {
@@ -99,16 +101,6 @@
                 reader.onload = e => { document.getElementById('previewImg').src = e.target.result; };
                 reader.readAsDataURL(input.files[0]);
             }
-        }
-
-        function toggleEditStatus() {
-            isPublished = !isPublished;
-            document.getElementById('statusTitle').textContent = isPublished ? 'Опубликован' : 'Скрыт';
-            document.getElementById('statusDesc').textContent = isPublished
-                ? 'Отображается в витрине. Нажми «Скрыть», чтобы временно убрать шаблон без удаления.'
-                : 'Скрыт из публичной витрины. Нажми «Опубликовать», чтобы вернуть его обратно.';
-            document.getElementById('statusDot').style.background = isPublished ? '#4E7A4B' : '#9A958C';
-            document.getElementById('toggleHideBtn').textContent = isPublished ? 'Скрыть' : 'Опубликовать';
         }
     </script>
 </body>
